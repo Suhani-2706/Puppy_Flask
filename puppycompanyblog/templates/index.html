@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="container mt-4">
+        <div class="p-5 mb-4 bg-light rounded-3">
+            <div class="container-fluid py-5">
+                <h1 class="display-5 fw-bold">Puppy Company Blog</h1>   
+            </div>
+
+            <!-- blog_posts is an object of all post items -->
+            <div class="container-fluid py-5">
+                {% for post in blog_posts.items %}
+                <div class="card" style="width: 18rem;">
+                    <!--<img class="card-img-top" src="..." alt="Card image cap"> -->
+                    <div class="card-body">
+                      <h2 class="card-title"><a href="{{url_for('blog_posts.blog_post',blog_post_id=post.id)}}"></a></h2>
+                      <h5 class="card-title"><a href="{{url_for('users.user_posts',username=post.author.username)}}">Written By: {{post.author.username}} </a></h5>
+                      <p class="card-text"> Published on: {{post.date.strftime('%Y-%m-%d')}}</p>
+                      <a href="{{url_for('blog_posts.blog_post',blog_post_id=post.id)}}" class="btn btn-primary">Read Blog Post</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <nav aria-label='Page Navigation example'>
+        <ul class="pagination justify-content-center">
+          {% for page_num in blog_posts.iter_pages(left_edge=1,right_edge=1,left_current=1,right_current=2)  %}
+            {% if blog_posts.page == page_num %} <!-- page was obtained from views which contains cuurent page no. in url -->
+            <li class='page-item disabled'> <!-- curent page is disable in navbar-->
+              <a class="page-link" href="{{url_for('core.index',page=page_num)}}">{{ page_num}}</a>
+            </li>
+            {% else %}
+            <li class='page-item'> <!-- other pages are enabled in the navbar -->
+              <a class="page-link" href="{{url_for('core.index',page=page_num)}}">{{ page_num}}</a>
+            </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      
+    </nav>
+
+{% endblock %}

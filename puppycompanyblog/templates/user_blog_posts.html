@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="container mt-4 text-center"> <!-- Added text-center class here -->
+        <div class="p-5 mb-4 bg-light rounded-3">
+            <div class="container-fluid py-5">
+                <h1 class="display-5 fw-bold">Welcome to the page for {{user.username}}</h1>
+                <img src="{{url_for('static',filename='profile_pics/'+user.profile_image)}}">
+            </div>
+          </div>
+
+    </div>
+    <div class="container mt-4">
+      {% for post in blog_posts.items  %}
+      <h2> <a href="{{url_for('blog_posts.blog_post',blog_post_id=post.id)}}">{{post.title}}</a> </h2>
+      <!--blog_posts is the name f the blueprint -->
+      Written By: <a href="{{url_for('users.user_posts',username=post.author.username)}}">{{post.author.username}}</a>
+      <p class='text-muted'>Published on: {{post.date.strftime("%Y-%m-%d")}}</p>
+      <br>
+      <p>{{post.text}}</p>
+      <br>
+      {% endfor %}
+    </div>
+    <nav aria-label='Page Navigation example'>
+        <ul class="pagination justify-content-center">
+          {% for page_num in blog_posts.iter_pages(left_edge=1,right_edge=1,left_current=1,right_current=2)  %}
+            {% if blog_posts.page == page_num %} <!-- page was obtained from views which contains cuurent page no. in url -->
+            <li class='page-item disabled'> <!-- curent page is disable in navbar-->
+              <a class="page-link" href="{{url_for('users.user_posts',username=user.username,page=page_num)}}">{{ page_num}}</a>
+            </li>
+            {% else %}
+            <li class='page-item'> <!-- other pages are enabled in the navbar -->
+              <a class="page-link" href="{{url_for('users.user_posts',username=user.username,page=page_num)}}">{{ page_num}}</a>
+            </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      
+    </nav>
+      
+      
+            
+
+{% endblock %}
